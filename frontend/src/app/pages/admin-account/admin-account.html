@@ -1,0 +1,129 @@
+<div class="page-header">
+  <h2>Quản lí tài khoản</h2>
+  <button mat-stroked-button type="button" (click)="toggleCreate()">
+    {{ showCreat() ? 'Đóng' : 'Tạo tài khoản' }}
+  </button>
+</div>
+<form class="toolbar" (ngSubmit)="onSearch()">
+  <mat-form-field appearance="outline" subscriptSizing="dynamic">
+    <mat-label>Số tài khoản</mat-label>
+    <input matInput name="keyword" [(ngModel)]="keyword" />
+  </mat-form-field>
+
+  <mat-form-field appearance="outline" subscriptSizing="dynamic">
+    <mat-label>Trạng thái</mat-label>
+    <mat-select [value]="statusFilter()" (selectionChange)="onStatusFilterChange($event.value)">
+      <mat-option value="">Tất cả</mat-option>
+      <mat-option value="ACTIVE">ACTIVE</mat-option>
+      <mat-option value="LOCKED">LOCKED</mat-option>
+      <mat-option value="CLOSED">CLOSED</mat-option>
+    </mat-select>
+  </mat-form-field>
+
+  <button mat-flat-button>Tìm</button>
+</form>
+
+@if (actionErr()) {
+  <p class="errMessage">{{ actionErr() }}</p>
+}
+
+@if (showCreat()) {
+  <mat-card class="action-card">
+    <h3>Tạo tài khoản</h3>
+    <form class="action-form" [formGroup]="creatForm" (ngSubmit)="submitCreat()">
+      <mat-form-field appearance="outline">
+        <mat-label>Số tài khoản</mat-label>
+        <input matInput formControlName="accNum" />
+        @if (creatForm.controls.accNum.invalid) {
+          <mat-error>Số tài khoản không hợp lệ</mat-error>
+        }
+      </mat-form-field>
+      <mat-form-field appearance="outline">
+        <mat-label>Customer ID</mat-label>
+        <input matInput formControlName="customerId" />
+        @if (creatForm.controls.customerId.invalid) {
+          <mat-error>Không được để trống</mat-error>
+        }
+      </mat-form-field>
+      <div class="form-actions">
+        <button mat-flat-button [disabled]="isSubmitting()">Tạo</button>
+        <button mat-button type="button" (click)="toggleCreate()">Hủy</button>
+      </div>
+    </form>
+  </mat-card>
+}
+
+@if (depositTarget(); as target) {
+  <mat-card class="action-card">
+    <h3>Nạp tiền vào {{ target.accNum }}</h3>
+    <form class="action-form" [formGroup]="depositForm" (ngSubmit)="submitDeposit()">
+      <mat-form-field appearance="outline">
+        <mat-label>Số tiền</mat-label>
+        <input matInput type="number" formControlName="amount" />
+        @if (depositForm.controls.amount.invalid) {
+          <mat-error>Số tiền không hợp lệ</mat-error>
+        }
+      </mat-form-field>
+      <mat-form-field appearance="outline">
+        <mat-label>Nội dung</mat-label>
+        <input matInput type="text" formControlName="description" />
+      </mat-form-field>
+      <div class="form-actions">
+        <button mat-flat-button [disabled]="isSubmitting()">Nạp</button>
+        <button mat-stroked-button type="button" (click)="closeDeposit()">Hủy</button>
+      </div>
+    </form>
+  </mat-card>
+}
+
+@if (errMessage()) {
+  <p class="errMessage">{{ errMessage() }}</p>
+} @else if (isLoading()) {
+  <p>Đang tải...</p>
+} @else {
+  <table class="acc-table">
+    <thead>
+    <tr>
+      <th>Số tài khoản</th>
+      <th>Số dư</th>
+      <th>Trạng thái</th>
+      <th>Ngày tạo</th>
+      <th>Customer ID</th>
+      <th>Thao tác</th>
+    </tr>
+    </thead>
+    <tbody>
+      @for (acc of accounts(); track acc.id) {
+        <tr>
+          <td>{{ acc.accNum }}</td>
+          <td>{{ acc.balance | vnd }}</td>
+          <td>
+            <mat-select [value]="acc.status" [disabled]="isSubmitting()"
+                        (selectionChange)="changeStatus(acc, $event.value)">
+              <mat-option value="ACTIVE">ACTIVE</mat-option>
+              <mat-option value="LOCKED">LOCKED</mat-option>
+              <mat-option value="CLOSED">CLOSED</mat-option>
+            </mat-select>
+          </td>
+          <td>{{ acc.creatAt | date: 'dd/MM/yyyy' }}</td>
+          <td>{{ acc.customerId }}</td>
+          <td>
+            <button mat-stroked-button type="button" (click)="openDeposit(acc)">Nạp tiền</button>
+          </td>
+        </tr>
+      } @empty {
+        <tr>
+          <td colspan="6">Không có tài khoản nào</td>
+        </tr>
+      }
+    </tbody>
+  </table>
+  <mat-paginator
+    [length]="totalElement()"
+    [pageIndex]="pageIndex()"
+    [pageSize]="pageSize()"
+    [hidePageSize]="true"
+    [showFirstLastButtons]="true"
+    (page)="onPageChange($event)"
+  ></mat-paginator>
+}

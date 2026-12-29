@@ -1,0 +1,16 @@
+<mat-card class="account-card" appearance="outlined">
+  <div class="card-header">
+    <span class="acc-num">{{ account().accNum }}</span>
+    <span
+      [class]="'status-' + account().status"
+    >
+      {{ account().status }}
+    </span>
+  </div>
+
+  <p class="balance">{{ account().balance | vnd }}</p>
+  <p class="meta">{{ account().creatAt | date:'dd/MM/yyyy' }}</p>
+  <div class="card-action">
+    <a mat-button [routerLink]="['/accounts', account().accNum]">Xem chi tiết</a>
+  </div>
+</mat-card>

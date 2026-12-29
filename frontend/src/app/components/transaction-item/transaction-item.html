@@ -1,0 +1,12 @@
+<div class="tx-row">
+  <div class="tx-main">
+    <span class="tx-type">{{ transaction().transactionType }}</span>
+    <span class="tx-desc">{{ transaction().description }}</span>
+    <span class="tx-meta">
+      {{ transaction().createdAt | date: 'dd/MM/yyyy HH:mm' }} - {{ transaction().status }}
+    </span>
+  </div>
+  <span [class]="isMoneyOut()?'money-out':'money-in'">
+    {{ isMoneyOut() ? '-' : '+' }}{{ transaction().amount|vnd }}
+  </span>
+</div>

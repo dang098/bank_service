@@ -1,0 +1,103 @@
+<section class="detail-page">
+  <a mat-button routerLink="/accounts"><-Quay lại</a>
+
+  @if (errMessage()) {
+    <p class="errMessage">{{ errMessage() }}</p>
+  }
+
+  @if (isLoadingAccount()) {
+    <p>Đang tải thông tin tài khoản...</p>
+  } @else if (account() !== null) {
+    <mat-card class="summary-card" appearance="outlined">
+      <div class="summary-top">
+        <h2>{{ account()?.accNum }}</h2>
+        <span [class]="'status-' + account()?.status">{{ account()?.status }}</span>
+      </div>
+
+      <p class="balance">{{ account()?.balance | vnd }}</p>
+      <p class="meta">Ngày tạo: {{ account()?.creatAt | date:'dd/MM/yyyy' }}</p>
+
+      <div class="actions">
+        <button mat-flat-button
+                type="button"
+                [disabled]="!canTransact()"
+                (click)="openMode('withdraw')">
+          Rút tiền
+        </button>
+        <button mat-flat-button
+                type="button"
+                [disabled]="!canTransact()"
+                (click)="openMode('transfer')">
+          Chuyển tiền
+        </button>
+      </div>
+    </mat-card>
+
+    @if (mode()) {
+      <mat-card class="action-card"
+                appearance="outlined">
+        <form class="action-form"
+              [formGroup]="txForm"
+              (ngSubmit)="submitTx()">
+          <h3>{{ mode() === 'withdraw' ? 'Rút tiền' : 'Chuyển tiền' }}</h3>
+
+          @if (mode() === 'transfer') {
+            <mat-form-field appearance="outline">
+              <mat-label>Số tài khoản nhận</mat-label>
+              <input matInput type="text" formControlName="toAccNum" />
+            </mat-form-field>
+          }
+          <mat-form-field appearance="outline">
+            <mat-label>Số tiền</mat-label>
+            <input matInput type="number" formControlName="amount" />
+            @if (txForm.controls.amount.hasError('required') ||
+            txForm.controls.amount.hasError('min')) {
+              <mat-error>Số tiền không hợp lệ</mat-error>
+            }
+          </mat-form-field>
+          <mat-form-field appearance="outline">
+            <mat-label>Nội dung</mat-label>
+            <input matInput type="text" formControlName="description" />
+          </mat-form-field>
+
+          @if (actionErr()) {
+            <p class="errMessage">{{ actionErr() }}</p>
+          }
+
+          <div class="form-actions">
+            <button mat-flat-button type="submit" [disabled]="isSubmitting()">
+              {{ isSubmitting() ? 'Đang xử lý...' : (mode() === 'withdraw' ? 'Xác nhận rút' : 'Xác nhận chuyển') }}
+            </button>
+            <button mat-button type="button" (click)="mode.set(null)">Hủy</button>
+          </div>
+        </form>
+      </mat-card>
+    }
+
+    <div class="tx-list">
+      <h3>Lịch sử giao dịch</h3>
+      @if (isLoadingTx()) {
+        <p>Đang tải giao dịch...</p>
+      } @else {
+        @for (tx of transactions(); track tx.id) {
+          <app-transaction-item [transaction]="tx" [currentAccNum]="accNum" />
+        } @empty {
+          <p class="empty-text">Chưa có giao dịch nào.</p>
+        }
+      }
+
+      @if (totalElement() > 0) {
+        <mat-paginator
+          [length]="totalElement()"
+          [pageIndex]="pageIndex()"
+          [pageSize]="pageSize()"
+          [hidePageSize]="true"
+          [showFirstLastButtons]="true"
+          (page)="onPageChange($event)"
+        />
+      }
+    </div>
+  } @else if (!errMessage()) {
+    <p class="empty-text">Không tìm thấy tài khoản {{ accNum }}.</p>
+  }
+</section>

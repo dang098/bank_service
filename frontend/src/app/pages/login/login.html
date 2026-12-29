@@ -1,0 +1,32 @@
+<mat-card class="login-card" appearance="outlined">
+  <h2>Đăng nhập</h2>
+
+  <form class="login-form" (ngSubmit)="onSubmit()">
+
+    <mat-form-field appearance="outline">
+      <mat-label>Tên đăng nhập</mat-label>
+      <input matInput type="text" name="userName" [(ngModel)]="userName" />
+    </mat-form-field>
+
+    <mat-form-field appearance="outline">
+      <mat-label>Mật khẩu</mat-label>
+      <input matInput
+             [type]="showPassword() ? 'text':'password'"
+             name="password"
+             [(ngModel)]="password" />
+      <button mat-icon-button matSuffix
+              type="button"
+              (click)="togglePassword()"
+              [attr.aria-label]="showPassword()?'Ẩn mật khẩu':'Hiện mật khẩu'">
+        <mat-icon>{{ showPassword() ? 'visibility_off' : 'visibility' }}</mat-icon>
+      </button>
+    </mat-form-field>
+
+    @if (errMessage()) {
+      <p class="errMessage">{{ errMessage() }}</p>
+    }
+    <button mat-flat-button [disabled]="isLoading()">
+      {{ isLoading() ? 'Đang đăng nhập...' : 'Đăng nhập' }}
+    </button>
+  </form>
+</mat-card>

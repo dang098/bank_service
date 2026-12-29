@@ -1,0 +1,16 @@
+<mat-toolbar class="bank-toolbar">
+  <div class="header-inner">
+    <span class="brand">
+      <img src="images/logo.svg" alt="Mini bank logo" class="logo" />
+      Mini bank
+    </span>
+    <nav class="nav-links">
+      @if (authService.isAuthenticated()) {
+        <span>{{ authService.userName() }}</span>
+        <button mat-button type="button" (click)="authService.logout()">Đăng xuất</button>
+      } @else {
+        <a mat-button routerLink="/login">Đăng nhập</a>
+      }
+    </nav>
+  </div>
+</mat-toolbar>

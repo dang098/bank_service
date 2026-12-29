@@ -1,0 +1,17 @@
+<section class="accounts-page">
+  <h2 class="page-header">Tài khoản của tôi</h2>
+
+  @if (isLoading()) {
+    <p>Đang tải...</p>
+  } @else if (errMessage()) {
+    <p class="errMessage">{{ errMessage() }}</p>
+  } @else {
+    <div class="accounts-grid">
+      @for (acc of accounts(); track acc.id) {
+        <app-account-card [account]="acc" />
+      } @empty {
+        <p class="empty-text">Chưa có tài khoản nào.</p>
+      }
+    </div>
+  }
+</section>

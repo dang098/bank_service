@@ -1,0 +1,97 @@
+.detail-page {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+
+.detail-page > a {
+  align-self: flex-start;
+}
+
+.summary-card {
+  padding: 16px;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.summary-top {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 8px;
+}
+
+.summary-top h2,
+.tx-list h3 {
+  margin: 0;
+}
+
+.status-ACTIVE,
+.status-LOCKED,
+.status-CLOSED {
+  font-size: 12px;
+  font-weight: 500;
+}
+
+.status-ACTIVE {
+  color: green;
+}
+
+.status-LOCKED {
+  color: darkorange;
+}
+
+.status-CLOSED {
+  color: crimson;
+}
+
+.balance {
+  margin: 0;
+  font-size: 22px;
+  font-weight: 500;
+}
+
+.meta,
+.empty-text {
+  margin: 0;
+  font-size: 13px;
+  opacity: 0.7;
+}
+
+.actions {
+  display: flex;
+  gap: 8px;
+  margin-top: 4px;
+}
+
+.tx-list {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.action-card {
+  padding: 16px;
+}
+
+.action-form {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.action-form h3 {
+  margin: 0;
+}
+
+.form-actions {
+  display: flex;
+  gap: 8px;
+}
+
+.errMessage {
+  margin: 0;
+  color: crimson;
+  font-size: 13px;
+}

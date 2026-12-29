@@ -1,0 +1,74 @@
+.page-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 12px;
+  margin-bottom: 16px;
+}
+
+h2 {
+  margin: 0;
+}
+
+.toolbar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 12px;
+  margin-bottom: 16px;
+}
+
+.toolbar mat-form-field {
+  width: 180px;
+}
+
+.action-card {
+  max-width: 420px;
+  padding: 16px;
+  margin-bottom: 16px;
+}
+
+.action-card h3 {
+  margin: 0 0 12px;
+}
+
+.action-form {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.form-actions {
+  display: flex;
+  gap: 8px;
+}
+
+.acc-table {
+  width: 100%;
+  border-collapse: collapse;
+  margin-bottom: 12px;
+}
+
+.acc-table th,
+.acc-table td {
+  text-align: left;
+  padding: 10px 12px;
+  border-bottom: 1px solid rgba(0, 0, 0, 0.12);
+  vertical-align: middle;
+}
+
+.acc-table th {
+  font-weight: 500;
+  font-size: 13px;
+  opacity: 0.75;
+}
+
+.acc-table mat-select {
+  width: 110px;
+}
+
+.errMessage {
+  margin: 0 0 12px;
+  color: crimson;
+  font-size: 13px;
+}
